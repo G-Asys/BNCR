@@ -429,6 +429,7 @@ p,li{line-height:1.75;font-size:14.5px;}
 .asesor-btn-float{position:fixed;right:26px;bottom:26px;z-index:200;background:linear-gradient(135deg,var(--bn-blue) 0%,var(--bn-blue-mid) 55%,var(--bn-green) 100%);color:white;border:none;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px;text-transform:uppercase;padding:15px 26px;border-radius:40px;cursor:pointer;box-shadow:0 8px 28px rgba(0,45,122,.40);transition:transform .22s,box-shadow .22s;display:flex;align-items:center;gap:8px;}
 .asesor-btn-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 36px rgba(0,45,122,.50);}
 body.intro-active .asesor-btn-float{display:none!important;}
+body.dash-active .asesor-btn-float{display:none!important;}
 
 /* ── MODAL OVERLAY ── */
 .asesor-modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(10,22,45,.55);backdrop-filter:blur(3px);align-items:flex-start;justify-content:center;padding:24px 20px;overflow-y:auto;}
@@ -1638,6 +1639,9 @@ load();
   .intro-toggle { display:flex; align-items:center; justify-content:space-between; cursor:pointer; margin-bottom:0!important; user-select:none; }
   .intro-chevron { font-size:16px; color:var(--bn-green); }
   .intro-body { margin-top:14px; }
+  .card > h3.card-toggle { cursor:pointer; user-select:none; margin-bottom:0; }
+  .card-chevron { font-size:16px; color:var(--bn-green); margin-left:auto; }
+  .card-body { margin-top:16px; }
   .intro-card h3 { font-family:'Montserrat',sans-serif; font-size:19px; color:var(--bn-blue); margin-bottom:12px; }
   .intro-card p { font-size:14.5px; line-height:1.75; color:var(--text-mid); margin-bottom:10px; }
   .intro-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:16px; }
@@ -1753,7 +1757,7 @@ load();
     <div class=&quot;card accent-blue&quot;>
       <h3>🏢 Oficina y Período</h3>
       <div class=&quot;grid-3&quot;>
-        <div class=&quot;form-group&quot;><label>Oficina</label><input type=&quot;text&quot; id=&quot;nombreOficina&quot; placeholder=&quot;Ingrese el nombre de la oficina&quot; value=&quot;&quot; onchange=&quot;actualizarCalculos()&quot;></div>
+        <div class=&quot;form-group&quot;><label>Oficina</label><input type=&quot;text&quot; id=&quot;nombreOficina&quot; placeholder=&quot;Ingrese el nombre de la oficina&quot; value=&quot;&quot; oninput=&quot;actualizarCalculos()&quot;></div>
         <div class=&quot;form-group&quot;><label>Mes</label><select id=&quot;selMes&quot; onchange=&quot;calcularPeriodo()&quot;></select></div>
         <div class=&quot;form-group&quot;><label>Año</label><select id=&quot;selAnio&quot; onchange=&quot;calcularPeriodo()&quot;></select></div>
       </div>
@@ -1766,8 +1770,8 @@ load();
     <div class=&quot;card accent-green&quot;>
       <h3>🎯 Meta Anual de Primas</h3>
       <div class=&quot;grid-2&quot;>
-        <div class=&quot;form-group&quot;><label>Meta Anual de Primas (₡)</label><input type=&quot;number&quot; id=&quot;metaAnual&quot; value=&quot;0&quot; onchange=&quot;actualizarCalculos()&quot;></div>
-        <div class=&quot;form-group&quot;><label>Cumplimiento Actual / Alcance (₡)</label><input type=&quot;number&quot; id=&quot;cumplimientoActual&quot; value=&quot;0&quot; onchange=&quot;actualizarCalculos()&quot;></div>
+        <div class=&quot;form-group&quot;><label>Meta Anual de Primas (₡)</label><input type=&quot;number&quot; id=&quot;metaAnual&quot; value=&quot;0&quot; oninput=&quot;actualizarCalculos()&quot;></div>
+        <div class=&quot;form-group&quot;><label>Cumplimiento Actual / Alcance (₡)</label><input type=&quot;number&quot; id=&quot;cumplimientoActual&quot; value=&quot;0&quot; oninput=&quot;actualizarCalculos()&quot;></div>
       </div>
       <div id=&quot;metricasActuales&quot;></div>
       <div class=&quot;progress-bar&quot;><div id=&quot;progressFill&quot; class=&quot;progress-fill&quot; style=&quot;width:0%&quot;>0%</div></div>
@@ -1801,21 +1805,20 @@ load();
     <div class=&quot;card accent-blue&quot;>
       <h3>👤 Personal por Puesto</h3>
       <div class=&quot;grid-3&quot;>
-        <div class=&quot;form-group&quot;><label>Cantidad de Asesores</label><input type=&quot;number&quot; id=&quot;cantAsesores&quot; value=&quot;0&quot; min=&quot;0&quot; onchange=&quot;calcularDistribucion()&quot;></div>
-        <div class=&quot;form-group&quot;><label>Cantidad de Enlaces</label><input type=&quot;number&quot; id=&quot;cantEnlaces&quot; value=&quot;0&quot; min=&quot;0&quot; onchange=&quot;calcularDistribucion()&quot;></div>
-        <div class=&quot;form-group&quot;><label>Cantidad de Ejecutivos</label><input type=&quot;number&quot; id=&quot;cantEjecutivos&quot; value=&quot;0&quot; min=&quot;0&quot; onchange=&quot;calcularDistribucion()&quot;></div>
+        <div class=&quot;form-group&quot;><label>Cantidad de Asesores</label><input type=&quot;number&quot; id=&quot;cantAsesores&quot; value=&quot;0&quot; min=&quot;0&quot; oninput=&quot;calcularDistribucion()&quot;></div>
+        <div class=&quot;form-group&quot;><label>Cantidad de Enlaces</label><input type=&quot;number&quot; id=&quot;cantEnlaces&quot; value=&quot;0&quot; min=&quot;0&quot; oninput=&quot;calcularDistribucion()&quot;></div>
+        <div class=&quot;form-group&quot;><label>Cantidad de Ejecutivos</label><input type=&quot;number&quot; id=&quot;cantEjecutivos&quot; value=&quot;0&quot; min=&quot;0&quot; oninput=&quot;calcularDistribucion()&quot;></div>
       </div>
     </div>
     <div class=&quot;card accent-green&quot;>
       <h3>⚖️ Peso de la Meta por Puesto</h3>
       <p style=&quot;font-size:13px;color:var(--text-mid);margin-bottom:14px;&quot;>Defina el % de meta que asume cada puesto. El total debe ser 100%.</p>
       <div class=&quot;grid-3&quot;>
-        <div class=&quot;form-group&quot;><label>% Asesores</label><input type=&quot;number&quot; id=&quot;pesoAsesores&quot; value=&quot;50&quot; min=&quot;0&quot; max=&quot;100&quot; onchange=&quot;actualizarPesos()&quot;></div>
-        <div class=&quot;form-group&quot;><label>% Enlaces</label><input type=&quot;number&quot; id=&quot;pesoEnlaces&quot; value=&quot;20&quot; min=&quot;0&quot; max=&quot;100&quot; onchange=&quot;actualizarPesos()&quot;></div>
-        <div class=&quot;form-group&quot;><label>% Ejecutivos</label><input type=&quot;number&quot; id=&quot;pesoEjecutivos&quot; value=&quot;30&quot; min=&quot;0&quot; max=&quot;100&quot; onchange=&quot;actualizarPesos()&quot;></div>
+        <div class=&quot;form-group&quot;><label>% Asesores</label><input type=&quot;number&quot; id=&quot;pesoAsesores&quot; value=&quot;50&quot; min=&quot;0&quot; max=&quot;100&quot; oninput=&quot;calcularDistribucion()&quot;></div>
+        <div class=&quot;form-group&quot;><label>% Enlaces</label><input type=&quot;number&quot; id=&quot;pesoEnlaces&quot; value=&quot;20&quot; min=&quot;0&quot; max=&quot;100&quot; oninput=&quot;calcularDistribucion()&quot;></div>
+        <div class=&quot;form-group&quot;><label>% Ejecutivos</label><input type=&quot;number&quot; id=&quot;pesoEjecutivos&quot; value=&quot;30&quot; min=&quot;0&quot; max=&quot;100&quot; oninput=&quot;calcularDistribucion()&quot;></div>
       </div>
       <div id=&quot;validacionPesos&quot;></div>
-      <div class=&quot;button-group&quot;><button class=&quot;btn-primary&quot; onclick=&quot;calcularDistribucion()&quot;>Calcular Distribución</button></div>
     </div>
     <div id=&quot;resultadoDistribucion&quot;></div>
 
@@ -1980,6 +1983,7 @@ function actualizarCalculos(){
   mostrarProductos();
   mostrarPrioridad();
   guardarDatos();
+  calcularDistribucion();
 }
 
 // ---- Prioridad de Ofrecimiento (orden fijo 5->1) ----
@@ -2054,6 +2058,7 @@ function calcularDistribucion(){
   if(cJ) detalle+='<div class=&quot;card accent-red&quot; style=&quot;margin-top:18px;&quot;><h3>🎯 Seguros a colocar por EJECUTIVO</h3><div class=&quot;alert alert-info&quot;>Meta individual: <strong>'+CRC(iJ)+'</strong>.</div>'+segurosPorPersona(iJ)+'</div>';
 
   document.getElementById('resultadoDistribucion').innerHTML='<div class=&quot;card accent-blue&quot;><h3>📌 Resultado de la Distribución</h3>'+resumen+cards+t+'</div>'+detalle;
+  hacerDesplegables();
   datos.puestos={ asesores:{cantidad:cA,peso:pA}, enlaces:{cantidad:cE,peso:pE}, ejecutivos:{cantidad:cJ,peso:pJ} };
   guardarDatos();
 }
@@ -2111,7 +2116,6 @@ function limpiarDatos(){
   const sa=document.getElementById('selAnio'); if([...sa.options].some(o=>o.value==hoy.getFullYear())) sa.value=hoy.getFullYear();
   CATALOGO.forEach(c=>c.sel=0);
   calcularPeriodo(); actualizarPesos();
-  document.getElementById('resultadoDistribucion').innerHTML='';
 }
 
 function toggleIntro(){
@@ -2122,12 +2126,31 @@ function toggleIntro(){
   ch.textContent = oculto ? '▾' : '▸';
 }
 
+// ---- Secciones desplegables (igual que ¿Cómo funciona esta plataforma?) ----
+const estadoDesplegable = {};
+function hacerDesplegables(){
+  document.querySelectorAll('.card').forEach(card=>{
+    if(card.dataset.desplegable) return;
+    const h=card.querySelector(':scope > h3'); if(!h) return;
+    card.dataset.desplegable='1';
+    const clave=h.textContent.trim();
+    const body=document.createElement('div'); body.className='card-body';
+    while(h.nextSibling) body.appendChild(h.nextSibling);
+    card.appendChild(body);
+    const ch=document.createElement('span'); ch.className='card-chevron';
+    h.appendChild(ch); h.classList.add('card-toggle');
+    const pintar=()=>{ const ab=!!estadoDesplegable[clave]; body.style.display=ab?'block':'none'; ch.textContent=ab?'▾':'▸'; };
+    h.onclick=()=>{ estadoDesplegable[clave]=!estadoDesplegable[clave]; pintar(); };
+    pintar();
+  });
+}
+
 // Init
+hacerDesplegables();
 inicializarPeriodo();
 cargarDatos();
 calcularPeriodo();
 actualizarPesos();
-calcularDistribucion();
 </script></body></html>
 "></iframe>
 </div>
@@ -3929,6 +3952,7 @@ calcularDistribucion();
 function showPanel(id, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   document.getElementById("panel-" + id).classList.add("active");
+  document.body.classList.toggle("dash-active", id === "dashboard");
   // Nav: ocultar en inicio, mostrar dentro de cobertura
   var nav = document.getElementById("mainNav");
   if (id === "inicio") {
